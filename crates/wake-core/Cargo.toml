@@ -1,0 +1,33 @@
+[package]
+name = "wake-core"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Native AST diff, cognitive heuristics, and SQLite WAL recorder for Wake."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+napi.workspace = true
+napi-derive.workspace = true
+rusqlite.workspace = true
+tree-sitter.workspace = true
+tree-sitter-javascript.workspace = true
+tree-sitter-python.workspace = true
+tree-sitter-rust.workspace = true
+tree-sitter-typescript.workspace = true
+zstd.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.build-dependencies]
+napi-build.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,258 @@
+{
+  "name": "wake",
+  "displayName": "Wake",
+  "description": "A local-first flight recorder and flow cockpit for VSCode.",
+  "version": "1.0.0",
+  "publisher": "ExtBleckWolf25",
+  "author": "BleckWolf25",
+  "license": "MIT",
+  "icon": "assets/wake-icon.png",
+  "galleryBanner": {
+    "color": "#111317",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BleckWolf25/Wake.git"
+  },
+  "engines": {
+    "vscode": "^1.96.0",
+    "node": ">=22.13.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "flow-state",
+    "telemetry",
+    "local-first",
+    "flight-recorder",
+    "tree-sitter"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "napi": {
+    "binaryName": "wake-core"
+  },
+  "scripts": {
+    "build:native": "napi build --platform --release --manifest-path crates/wake-core/Cargo.toml --output-dir native",
+    "build:wasm": "cargo build --manifest-path crates/wake-core/Cargo.toml --target wasm32-unknown-unknown --release && node scripts/copyWasm.mjs",
+    "build:ext": "rolldown -c rolldown.config.mjs",
+    "build": "npm run build:ext",
+    "watch": "rolldown -c rolldown.config.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src tests scripts && biome check src tests scripts",
+    "test:unit": "vitest run",
+    "package:vsix": "node scripts/packageVsix.mjs",
+    "check:all": "npm run typecheck && npm run lint && npm run check:rust && npm run build:native && npm run build:wasm && npm run build:ext && npm run test:unit && npm run check:audit",
+    "check:rust": "cargo fmt --all --check && cargo clippy --workspace --all-targets --all-features -- -D warnings && cargo test --workspace && cargo doc --workspace --no-deps",
+    "check:audit": "npm audit --omit=dev",
+    "build:icon": "node scripts/generateIcon.mjs"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Wake",
+      "properties": {
+        "wake.idleResumeThresholdMinutes": {
+          "type": "number",
+          "default": 25,
+          "minimum": 1,
+          "description": "Idle minutes before Black-Box Resume displays trailing context."
+        },
+        "wake.flowShieldEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Adaptive Flow Shield chrome reduction during sustained flow."
+        },
+        "wake.flowMinDurationMinutes": {
+          "type": "number",
+          "default": 6,
+          "minimum": 1,
+          "description": "Continuous flow minutes required before Flow Shield engages."
+        },
+        "wake.flowIdleReleaseSeconds": {
+          "type": "number",
+          "default": 90,
+          "minimum": 10,
+          "description": "Pause seconds before releasing Adaptive Flow Shield."
+        },
+        "wake.thrashWindowMinutes": {
+          "type": "number",
+          "default": 12,
+          "minimum": 2,
+          "description": "Rolling detection window in minutes for thrash loops."
+        },
+        "wake.blastRadiusDwellMs": {
+          "type": "number",
+          "default": 600,
+          "minimum": 150,
+          "description": "Cursor dwell in milliseconds before computing Blast-Radius annotations."
+        },
+        "wake.storageTtlDays": {
+          "type": "number",
+          "default": 7,
+          "minimum": 1,
+          "description": "Rolling retention period in days for local workspace telemetry."
+        },
+        "wake.storageMaxMb": {
+          "type": "number",
+          "default": 150,
+          "minimum": 16,
+          "description": "Maximum local SQLite footprint in megabytes per workspace."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "wake.toggleGhostScrub",
+        "title": "Wake: Toggle Ghost-Scrub Overlay"
+      },
+      {
+        "command": "wake.scrubStepBack",
+        "title": "Wake: Step Backward in Black-Box Trail"
+      },
+      {
+        "command": "wake.scrubStepForward",
+        "title": "Wake: Step Forward in Black-Box Trail"
+      },
+      {
+        "command": "wake.scrubCommitJump",
+        "title": "Wake: Restore or Jump to Checkpoint"
+      },
+      {
+        "command": "wake.scrubExit",
+        "title": "Wake: Exit Ghost-Scrub Overlay"
+      },
+      {
+        "command": "wake.jumpToResumeBreadcrumb",
+        "title": "Wake: Jump to Last Trail Location"
+      },
+      {
+        "command": "wake.dismissResumeBreadcrumb",
+        "title": "Wake: Dismiss Resume Breadcrumb"
+      },
+      {
+        "command": "wake.openRubberDuckDiff",
+        "title": "Wake: Inspect Rubber-Duck Gutter Diff"
+      },
+      {
+        "command": "wake.checkpointAndFork",
+        "title": "Wake: Checkpoint & Fork"
+      },
+      {
+        "command": "wake.synthesizeDecisionTrail",
+        "title": "Wake: Synthesize Decision Trail",
+        "shortTitle": "Generate Causal Summary",
+        "icon": "$(history)"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "wake.synthesizeDecisionTrail",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "wake.scrubStepBack",
+          "when": "wake.ghostScrubActive"
+        },
+        {
+          "command": "wake.scrubStepForward",
+          "when": "wake.ghostScrubActive"
+        },
+        {
+          "command": "wake.scrubCommitJump",
+          "when": "wake.ghostScrubActive"
+        },
+        {
+          "command": "wake.scrubExit",
+          "when": "wake.ghostScrubActive"
+        },
+        {
+          "command": "wake.jumpToResumeBreadcrumb",
+          "when": "wake.resumeBreadcrumbVisible"
+        },
+        {
+          "command": "wake.dismissResumeBreadcrumb",
+          "when": "wake.resumeBreadcrumbVisible"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "wake.toggleGhostScrub",
+        "key": "ctrl+shift+\\",
+        "mac": "cmd+shift+\\"
+      },
+      {
+        "command": "wake.scrubStepBack",
+        "key": "left",
+        "when": "wake.ghostScrubActive"
+      },
+      {
+        "command": "wake.scrubStepForward",
+        "key": "right",
+        "when": "wake.ghostScrubActive"
+      },
+      {
+        "command": "wake.scrubCommitJump",
+        "key": "enter",
+        "when": "wake.ghostScrubActive"
+      },
+      {
+        "command": "wake.scrubExit",
+        "key": "escape",
+        "when": "wake.ghostScrubActive"
+      }
+    ],
+    "colors": [
+      {
+        "id": "wake.amber",
+        "description": "Active recording, playhead, and context recovery.",
+        "defaults": {
+          "dark": "#E5A93C",
+          "light": "#E5A93C",
+          "highContrast": "#E5A93C"
+        }
+      },
+      {
+        "id": "wake.teal",
+        "description": "Sustained flow-state lock for status-bar seismograph.",
+        "defaults": {
+          "dark": "#38BDF8",
+          "light": "#38BDF8",
+          "highContrast": "#38BDF8"
+        }
+      },
+      {
+        "id": "wake.vermilion",
+        "description": "Thrash and rabbit-hole indicator for gutter diffs.",
+        "defaults": {
+          "dark": "#EF4444",
+          "light": "#EF4444",
+          "highContrast": "#EF4444"
+        }
+      }
+    ]
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.0",
+    "@napi-rs/cli": "^3.11.1",
+    "@types/node": "^22.13.0",
+    "@types/vscode": "^1.96.0",
+    "@vscode/vsce": "^4.1.1",
+    "oxlint": "^0.16.0",
+    "rolldown": "^1.0.0-beta.1",
+    "typescript": "^5.8.2",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "@vscode/vsce-sign@2.1.1": true,
+    "esbuild@0.28.2": true,
+    "keytar@7.9.0": true
+  }
+}

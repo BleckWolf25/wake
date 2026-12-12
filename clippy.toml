@@ -1,0 +1,14 @@
+cognitive-complexity-threshold = 20
+too-many-arguments-threshold = 4
+type-complexity-threshold = 250
+allow-expect-in-tests = true
+doc-valid-idents = [
+    "BleckWolf25",
+    "CodeLens",
+    "GhostScrub",
+    "GitHub",
+    "Levenshtein",
+    "SQLite",
+    "VSCode",
+    "Zstd"
+]
