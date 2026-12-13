@@ -43,12 +43,14 @@
     "build": "npm run build:ext",
     "watch": "rolldown -c rolldown.config.mjs --watch",
     "typecheck": "tsc --noEmit",
-    "lint": "oxlint src tests scripts && biome check src tests scripts",
+    "lint": "oxlint src tests scripts commitlint.config.mjs && biome check src tests scripts commitlint.config.mjs",
+    "prepare": "node scripts/installHooks.mjs",
     "test:unit": "vitest run",
     "package:vsix": "node scripts/packageVsix.mjs",
     "check:all": "npm run typecheck && npm run lint && npm run check:rust && npm run build:native && npm run build:wasm && npm run build:ext && npm run test:unit && npm run check:audit",
     "check:rust": "cargo fmt --all --check && cargo clippy --workspace --all-targets --all-features -- -D warnings && cargo test --workspace && cargo doc --workspace --no-deps",
     "check:audit": "npm audit --omit=dev",
+    "check:commits": "commitlint --last --verbose",
     "build:icon": "node scripts/generateIcon.mjs"
   },
   "contributes": {

@@ -120,6 +120,7 @@ coverage
 
 # Git Hooks
 .husky/_
+lefthook-local.yml
 
 # OS generated files
 .AppleDouble

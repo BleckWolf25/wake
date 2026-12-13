@@ -1,0 +1,39 @@
+glob_matcher: doublestar
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: js-ts
+      glob: '{src/**/*.ts,tests/**/*.ts,scripts/**/*.mjs,rolldown.config.mjs,commitlint.config.mjs}'
+      group:
+        piped: true
+        jobs:
+          - name: biome
+            run: npx --no-install biome check --write --no-errors-on-unmatched {staged_files}
+            stage_fixed: true
+          - name: oxlint
+            run: npx --no-install oxlint {staged_files}
+
+    - name: rustfmt
+      glob: 'crates/**/*.rs'
+      run: cargo fmt --all -- --check
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: npx --no-install commitlint --edit {1}
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: typecheck
+      glob: '{src/**/*.ts,tests/**/*.ts,tsconfig.json,vitest.config.mts}'
+      run: npm run typecheck
+
+    - name: unit-tests
+      glob: '{src/**/*.ts,tests/**/*.ts,vitest.config.mts}'
+      run: npm run test:unit
+
+    - name: rust-clippy
+      glob: '{Cargo.toml,Cargo.lock,crates/**/*}'
+      run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
