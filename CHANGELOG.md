@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.3] - 12/13/2026
+
+### Fixed
+
+- Publish all per-platform VSIX targets in a single `vsce publish` call. Previously only the first target (darwin-arm64) was uploaded because `--skip-duplicate` skipped the remaining files once the version existed, making the extension unavailable on other platforms.
+
 ## [1.0.2] - 12/13/2026
 
 ### Changed
