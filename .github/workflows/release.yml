@@ -139,6 +139,7 @@ jobs:
           TAG_NAME: ${{ github.ref_name }}
         run: |
           gh release create "$TAG_NAME" release-assets/*.vsix release-assets/checksums.txt \
+            --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
             --generate-notes
 
