@@ -106,6 +106,10 @@
     },
     "commands": [
       {
+        "command": "wake.openGuide",
+        "title": "Wake: Open Onboarding Guide"
+      },
+      {
         "command": "wake.toggleGhostScrub",
         "title": "Wake: Toggle Ghost-Scrub Overlay"
       },
@@ -236,6 +240,55 @@
           "light": "#EF4444",
           "highContrast": "#EF4444"
         }
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "wake.guide",
+        "title": "How to Use Wake",
+        "description": "A plain-language guide to reading the status bar pulse, rewinding snapshots, and staying in flow.",
+        "steps": [
+          {
+            "id": "wake.guide.overview",
+            "title": "Read the status bar pulse",
+            "description": "Wake runs silently in the background with no sidebar. Watch the 12-bar waveform in the bottom-left status bar to see what Wake notices.",
+            "media": {
+              "markdown": "assets/walkthrough/01-overview.md"
+            }
+          },
+          {
+            "id": "wake.guide.ghostScrub",
+            "title": "Rewind snapshots with Ghost-Scrub",
+            "description": "Press `Cmd+Shift+\\` on Mac or `Ctrl+Shift+\\` on Windows/Linux (or click the status bar waveform) to step through recent snapshots without editing your files.",
+            "media": {
+              "markdown": "assets/walkthrough/02-ghost-scrub.md"
+            }
+          },
+          {
+            "id": "wake.guide.flowAndResume",
+            "title": "Stay in flow and resume after breaks",
+            "description": "Wake hides distractions during deep focus and leaves a short trail reminder above your code when you return from a long break.",
+            "media": {
+              "markdown": "assets/walkthrough/03-flow-and-resume.md"
+            }
+          },
+          {
+            "id": "wake.guide.thrashGuard",
+            "title": "Get unstuck with Thrash Guard",
+            "description": "When Wake detects a loop, the status bar turns red and marks the edited lines so you can compare against your last passing state or reset cleanly.",
+            "media": {
+              "markdown": "assets/walkthrough/04-thrash-guard.md"
+            }
+          },
+          {
+            "id": "wake.guide.radarAndCommits",
+            "title": "Check change impact and summarize work",
+            "description": "Pause on a symbol to see how widely it is used, and generate a commit summary in Source Control when you are ready to wrap up.",
+            "media": {
+              "markdown": "assets/walkthrough/05-radar-and-commits.md"
+            }
+          }
+        ]
       }
     ]
   },
