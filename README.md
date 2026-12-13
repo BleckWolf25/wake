@@ -66,7 +66,8 @@ Wake is an analog-inspired, zero-cloud VSCode extension that instruments causal 
 ```zsh
 wake/
 ├── assets/
-│   └── wake-bow-wave.svg              # 16x16 geometric bow-wave glyph
+│   ├── wake-icon.svg                  # Extension icon
+│   └── walkthrough/                   # Onboarding walkthrough markdown steps
 ├── crates/
 │   └── wake-core/                     # Rust napi-rs + tree-sitter + rusqlite WAL core
 │       ├── Cargo.toml
@@ -79,8 +80,15 @@ wake/
 │           ├── storage.rs             # Background-thread SQLite WAL + Zstd checkpoints
 │           └── types.rs               # Shared FFI structs
 ├── docs/
+│   ├── NIXOS.md                       # NixOS setup & WASM/nix-ld guide
 │   └── SPEC.md                        # System & product design specification
+├── native/
+│   ├── index.d.ts                     # Generated N-API TypeScript declarations
+│   └── index.js                       # Platform native/WASI loader
 ├── scripts/
+│   ├── copyWasm.mjs                   # Copies compiled wake_core.wasm into native/
+│   ├── exportForLLMs.ps1              # Exports repository contents to Markdown
+│   ├── installHooks.mjs               # Installs local Lefthook Git hooks
 │   └── packageVsix.mjs                # Platform-specific VSIX packaging script
 ├── src/
 │   ├── bridge.ts                      # 250ms ring-buffer batcher & native/WASM/SQLite loader
@@ -93,10 +101,18 @@ wake/
 │   └── unit/                          # Vitest unit test suite
 ├── biome.json                         # Biome formatter & linter configuration
 ├── Cargo.toml                         # Rust workspace manifest
+├── commitlint.config.mjs              # Conventional Commits lint configuration
+├── default.nix                        # Legacy Nix entrypoint delegating to shell.nix
+├── deny.toml                          # Cargo dependency license & advisory policy
+├── flake.nix                          # Nix flake devShell & formatter
+├── lefthook.yml                       # Git hooks (pre-commit, commit-msg, pre-push)
 ├── package.json                       # Extension manifest & build scripts
 ├── rolldown.config.mjs                # Rolldown bundler configuration
+├── rust-toolchain.toml                # Pinned Rust toolchain & wasm32 target
+├── rustfmt.toml                       # Rust formatting rules
+├── shell.nix                          # Nix development shell
 ├── tsconfig.json                      # Strict TypeScript configuration
-└── vitest.config.ts                   # Vitest runner configuration
+└── vitest.config.mts                  # Vitest runner configuration
 ```
 
 ## 🧪 Testing
