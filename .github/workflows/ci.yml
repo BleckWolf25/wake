@@ -27,9 +27,17 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install actionlint
+        run: |
+          URL="https://github.com/rhysd/actionlint/releases/download/v1.7.7"
+          TAR="actionlint_1.7.7_linux_amd64.tar.gz"
+          curl -fsSL --retry 3 -o /tmp/actionlint.tar.gz "$URL/$TAR"
+          tar -xzf /tmp/actionlint.tar.gz -C /tmp actionlint
+          sudo mv /tmp/actionlint /usr/local/bin/actionlint
+
       - uses: taiki-e/install-action@e7ef886cf8f69c25ecef6bbc2858a42e273496ec # v2.62.28
         with:
-          tool: actionlint,zizmor
+          tool: zizmor
 
       - name: Run actionlint
         run: actionlint -color

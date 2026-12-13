@@ -1,6 +1,5 @@
 [advisories]
 unmaintained = "workspace"
-unsound = "all"
 ignore = []
 
 [bans]
