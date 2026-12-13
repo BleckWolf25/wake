@@ -1,8 +1,8 @@
 {
-  "name": "wake",
+  "name": "wake-flight-recorder",
   "displayName": "Wake",
   "description": "A local-first flight recorder and flow cockpit for VSCode.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "ExtBleckWolf25",
   "author": "BleckWolf25",
   "license": "MIT",
