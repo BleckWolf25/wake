@@ -43,12 +43,14 @@
     "build": "npm run build:ext",
     "watch": "rolldown -c rolldown.config.mjs --watch",
     "typecheck": "tsc --noEmit",
-    "lint": "oxlint src tests scripts && biome check src tests scripts",
+    "lint": "oxlint src tests scripts commitlint.config.mjs && biome check src tests scripts commitlint.config.mjs",
+    "prepare": "node scripts/installHooks.mjs",
     "test:unit": "vitest run",
     "package:vsix": "node scripts/packageVsix.mjs",
     "check:all": "npm run typecheck && npm run lint && npm run check:rust && npm run build:native && npm run build:wasm && npm run build:ext && npm run test:unit && npm run check:audit",
     "check:rust": "cargo fmt --all --check && cargo clippy --workspace --all-targets --all-features -- -D warnings && cargo test --workspace && cargo doc --workspace --no-deps",
     "check:audit": "npm audit --omit=dev",
+    "check:commits": "commitlint --last --verbose",
     "build:icon": "node scripts/generateIcon.mjs"
   },
   "contributes": {
@@ -105,6 +107,10 @@
       }
     },
     "commands": [
+      {
+        "command": "wake.openGuide",
+        "title": "Wake: Open Onboarding Guide"
+      },
       {
         "command": "wake.toggleGhostScrub",
         "title": "Wake: Toggle Ghost-Scrub Overlay"
@@ -237,14 +243,66 @@
           "highContrast": "#EF4444"
         }
       }
+    ],
+    "walkthroughs": [
+      {
+        "id": "wake.guide",
+        "title": "How to Use Wake",
+        "description": "A plain-language guide to reading the status bar pulse, rewinding snapshots, and staying in flow.",
+        "steps": [
+          {
+            "id": "wake.guide.overview",
+            "title": "Read the status bar pulse",
+            "description": "Wake runs silently in the background with no sidebar. Watch the 12-bar waveform in the bottom-left status bar to see what Wake notices.",
+            "media": {
+              "markdown": "assets/walkthrough/01-overview.md"
+            }
+          },
+          {
+            "id": "wake.guide.ghostScrub",
+            "title": "Rewind snapshots with Ghost-Scrub",
+            "description": "Press `Cmd+Shift+\\` on Mac or `Ctrl+Shift+\\` on Windows/Linux (or click the status bar waveform) to step through recent snapshots without editing your files.",
+            "media": {
+              "markdown": "assets/walkthrough/02-ghost-scrub.md"
+            }
+          },
+          {
+            "id": "wake.guide.flowAndResume",
+            "title": "Stay in flow and resume after breaks",
+            "description": "Wake hides distractions during deep focus and leaves a short trail reminder above your code when you return from a long break.",
+            "media": {
+              "markdown": "assets/walkthrough/03-flow-and-resume.md"
+            }
+          },
+          {
+            "id": "wake.guide.thrashGuard",
+            "title": "Get unstuck with Thrash Guard",
+            "description": "When Wake detects a loop, the status bar turns red and marks the edited lines so you can compare against your last passing state or reset cleanly.",
+            "media": {
+              "markdown": "assets/walkthrough/04-thrash-guard.md"
+            }
+          },
+          {
+            "id": "wake.guide.radarAndCommits",
+            "title": "Check change impact and summarize work",
+            "description": "Pause on a symbol to see how widely it is used, and generate a commit summary in Source Control when you are ready to wrap up.",
+            "media": {
+              "markdown": "assets/walkthrough/05-radar-and-commits.md"
+            }
+          }
+        ]
+      }
     ]
   },
   "devDependencies": {
     "@biomejs/biome": "^2.3.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@napi-rs/cli": "^3.11.1",
     "@types/node": "^22.13.0",
     "@types/vscode": "^1.96.0",
     "@vscode/vsce": "^4.1.1",
+    "lefthook": "^2.3.2",
     "oxlint": "^0.16.0",
     "rolldown": "^1.0.0-beta.1",
     "typescript": "^5.8.2",
@@ -253,6 +311,7 @@
   "allowScripts": {
     "@vscode/vsce-sign@2.1.1": true,
     "esbuild@0.28.2": true,
-    "keytar@7.9.0": true
+    "keytar@7.9.0": true,
+    "lefthook@2.3.2": true
   }
 }

@@ -34,6 +34,12 @@
     }
   },
   "files": {
-    "includes": ["src/**/*.ts", "tests/**/*.ts", "scripts/**/*.mjs", "rolldown.config.mjs"]
+  "includes": [
+    "src/**/*.ts",
+    "tests/**/*.ts",
+    "scripts/**/*.mjs",
+    "rolldown.config.mjs",
+    "commitlint.config.mjs"
+  ]
   }
 }

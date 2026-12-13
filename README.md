@@ -4,7 +4,7 @@
 
 > A local-first flight recorder and flow cockpit for VSCode.
 
-Wake is an analog-inspired, zero-cloud VSCode extension that instruments causal momentum—recording the relationship between file navigation, AST edits, and terminal execution—to protect flow states and make cognitive trails scrubbable.
+Wake is an analog-inspired, zero-cloud VSCode extension that instruments causal momentum-recording the relationship between file navigation, AST edits, and terminal execution-to protect flow states and make cognitive trails scrubbable.
 
 - **Status Bar Seismograph** - Flush-left 36px 12-bar micro-oscilloscope, updated every 2 seconds.
 - **Black-Box Resume** - Transient `CodeLens` breadcrumb strip reconstructing your last symbol, file, and failing command after an idle gap.

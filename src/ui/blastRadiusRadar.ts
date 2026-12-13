@@ -44,6 +44,11 @@ export interface BlastRadiusRadarController {
 }
 
 // ---------- HELPER FUNCTIONS
+/**
+ * Flattens a tree of DocumentSymbols into a single array preserving the original order and hierarchy
+ * @param symbols The array of DocumentSymbols to flatten
+ * @returns A flat array of DocumentSymbols
+ */
 function flattenSymbols(symbols: vscode.DocumentSymbol[]): vscode.DocumentSymbol[] {
   const flat: vscode.DocumentSymbol[] = [];
   for (const sym of symbols) {
@@ -53,6 +58,12 @@ function flattenSymbols(symbols: vscode.DocumentSymbol[]): vscode.DocumentSymbol
   return flat;
 }
 
+/**
+ * Finds the enclosing declaration of a symbol given a position in the document.
+ * @param symbols The array of DocumentSymbol to search through
+ * @param position The position in the document to find the enclosing declaration for
+ * @returns An array of candidate DocumentSymbols that enclose the given position, sorted by their range size.
+ */
 function findEnclosingDeclaration(
   symbols: vscode.DocumentSymbol[],
   position: vscode.Position

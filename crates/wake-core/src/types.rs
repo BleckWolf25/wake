@@ -29,15 +29,19 @@ pub enum EventKind {
     /// Buffer edit with structural AST delta score.
     #[serde(rename = "EDIT")]
     Edit,
+
     /// Active editor focus change.
     #[serde(rename = "FOCUS")]
     Focus,
+
     /// Terminal shell command completion with exit code.
     #[serde(rename = "CMD_END")]
     CmdEnd,
+
     /// Undo or redo buffer operation.
     #[serde(rename = "UNDO")]
     Undo,
+
     /// Git `HEAD` movement marker.
     #[serde(rename = "GIT_HEAD")]
     GitHead,
@@ -52,12 +56,15 @@ pub enum CognitiveState {
     #[default]
     #[serde(rename = "IDLE")]
     Idle,
+
     /// Passive file navigation or low-cadence exploration.
     #[serde(rename = "EXPLORING")]
     Exploring,
+
     /// Sustained edit cadence with low behavioral entropy.
     #[serde(rename = "FLOW")]
     Flow,
+
     /// High-entropy file bouncing, undo oscillation, or failing command streak.
     #[serde(rename = "THRASH")]
     Thrash,
@@ -68,10 +75,13 @@ pub enum CognitiveState {
 pub enum CheckpointTrigger {
     /// Captured automatically when a test command exits with code zero.
     TestPass,
+
     /// Captured immediately prior to a thrash fork recovery.
     PreThrash,
+
     /// Captured manually by user action.
     Manual,
+
     /// Unrecognized trigger label preserved from external data.
     Other(String),
 }
@@ -83,20 +93,28 @@ pub enum CheckpointTrigger {
 pub struct IngestEventInput {
     /// Unique identifier of the active editor session.
     pub session_id: String,
+
     /// Unix epoch timestamp in milliseconds.
     pub ts: f64,
+
     /// Event category (`EDIT`, `FOCUS`, `CMD_END`, `UNDO`, or `GIT_HEAD`).
     pub kind: String,
+
     /// Workspace-relative path of the associated file, if any.
     pub file_path: Option<String>,
+
     /// Enclosing declaration symbol name, if resolved.
     pub symbol_name: Option<String>,
+
     /// One-based start line of the edit or cursor location.
     pub line_start: Option<u32>,
+
     /// One-based end line of the edit or cursor location.
     pub line_end: Option<u32>,
+
     /// Normalized structural AST change weight.
     pub ast_delta_score: f64,
+
     /// Serialized, secret-scrubbed command or diagnostic metadata.
     pub meta_json: Option<String>,
 }
@@ -108,24 +126,34 @@ pub struct IngestEventInput {
 pub struct PulseSnapshot {
     /// Active cognitive state (`IDLE`, `EXPLORING`, `FLOW`, or `THRASH`).
     pub state: String,
+
     /// Exponential moving average of active keystroke cadence.
     pub cadence_score: f64,
+
     /// Ratio of switches and undos to structural AST progress.
     pub entropy_ratio: f64,
+
     /// Whether Adaptive Flow Shield chrome collapse should be active.
     pub is_flow_shield_active: bool,
+
     /// Whether a thrash loop was detected in the rolling window.
     pub is_thrashing: bool,
+
     /// Human-readable description of the active thrash trigger, if any.
     pub thrash_reason: Option<String>,
+
     /// Workspace-relative file path associated with the thrash trigger.
     pub thrash_file_path: Option<String>,
+
     /// One-based start line of the churned span.
     pub thrash_line_start: Option<u32>,
+
     /// One-based end line of the churned span.
     pub thrash_line_end: Option<u32>,
+
     /// Twelve-bar oscilloscope amplitude history (`1..=10`).
     pub bars: Vec<u32>,
+
     /// Timestamp of the most recent recorded event in milliseconds.
     pub last_active_ts: f64,
 }
@@ -137,14 +165,19 @@ pub struct PulseSnapshot {
 pub struct CheckpointRecord {
     /// Monotonic checkpoint row identifier.
     pub id: u32,
+
     /// Unix epoch timestamp in milliseconds when the snapshot was stored.
     pub ts: f64,
+
     /// Trigger reason label (`TEST_PASS`, `PRE_THRASH`, or `MANUAL`).
     pub trigger_reason: String,
+
     /// Workspace-relative file path of the captured buffer.
     pub file_path: String,
+
     /// Decompressed, secret-scrubbed file contents.
     pub content: String,
+
     /// Short display label combining trigger reason and file path.
     pub summary_label: String,
 }
@@ -156,16 +189,22 @@ pub struct CheckpointRecord {
 pub struct ResumeTrail {
     /// Workspace-relative path of the last edited file.
     pub file_path: String,
+
     /// Enclosing symbol name of the last edit, if resolved.
     pub symbol_name: Option<String>,
+
     /// One-based start line of the last edit.
     pub line_start: u32,
+
     /// Last failing terminal command observed in the trailing window.
     pub failed_command: Option<String>,
+
     /// Scrubbed standard error output from the failing command, if recorded.
     pub failed_output: Option<String>,
+
     /// Recent clipboard snippet, if captured.
     pub clipboard_snippet: Option<String>,
+
     /// Timestamp of the last edit event in milliseconds.
     pub last_event_ts: f64,
 }
@@ -177,12 +216,16 @@ pub struct ResumeTrail {
 pub struct RubberDuckDiff {
     /// Workspace-relative file path under comparison.
     pub file_path: String,
+
     /// Timestamp of the last `TEST_PASS` checkpoint in milliseconds.
     pub green_ts: f64,
+
     /// Decompressed buffer contents from the last green build.
     pub green_content: String,
+
     /// One-based start line of the churned span.
     pub churned_line_start: u32,
+
     /// One-based end line of the churned span.
     pub churned_line_end: u32,
 }
@@ -194,10 +237,13 @@ pub struct RubberDuckDiff {
 pub struct DecisionTrailSummary {
     /// Sorted list of edited files surviving since `HEAD`.
     pub surviving_files: Vec<String>,
+
     /// Sorted list of touched declaration symbols since `HEAD`.
     pub surviving_symbols: Vec<String>,
+
     /// Files with repeated undo iterations suggesting rejected approaches.
     pub abandoned_hypotheses: Vec<String>,
+
     /// Unique non-zero terminal commands observed before the current state.
     pub failed_commands: Vec<String>,
 }
@@ -209,10 +255,13 @@ pub struct DecisionTrailSummary {
 pub struct AstDeltaResult {
     /// Normalized structural change score in `0.0..=10.0`.
     pub ast_delta_score: f64,
+
     /// Enclosing declaration symbol name at the cursor line, if any.
     pub symbol_name: Option<String>,
+
     /// One-based start line of the enclosing declaration.
     pub line_start: Option<u32>,
+
     /// One-based end line of the enclosing declaration.
     pub line_end: Option<u32>,
 }
@@ -224,12 +273,16 @@ pub struct AstDeltaResult {
 pub struct HeuristicConfig {
     /// Continuous flow duration in milliseconds required before Flow Shield engages.
     pub flow_min_duration_ms: f64,
+
     /// Inactivity duration in milliseconds before Flow Shield releases.
     pub flow_idle_release_ms: f64,
+
     /// Rolling detection window in milliseconds for thrash loops.
     pub thrash_window_ms: f64,
+
     /// Rolling retention period in days for local `SQLite` telemetry.
     pub storage_ttl_days: u32,
+
     /// Maximum local `SQLite` file size in megabytes before pruning.
     pub storage_max_mb: u32,
 }

@@ -299,6 +299,10 @@ export function activate(context: vscode.ExtensionContext): void {
   }
 
   // ---------- COMMAND REGISTRATION
+  registerSafeCommand(context, 'wake.openGuide', async () => {
+    const walkthroughId = `${context.extension.id}#wake.guide`;
+    await vscode.commands.executeCommand('workbench.action.openWalkthrough', walkthroughId, false);
+  });
   registerSafeCommand(context, 'wake.toggleGhostScrub', () => ghostScrub.toggle());
   registerSafeCommand(context, 'wake.scrubStepBack', () => ghostScrub.stepBack());
   registerSafeCommand(context, 'wake.scrubStepForward', () => ghostScrub.stepForward());

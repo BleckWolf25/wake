@@ -127,6 +127,14 @@ export function createStatusBarSeismograph(): StatusBarSeismograph {
   item.name = 'Wake Seismograph';
   item.command = 'wake.toggleGhostScrub';
   item.text = FLAT_WAVEFORM;
+
+  const initialTooltip = new vscode.MarkdownString('', true);
+  initialTooltip.isTrusted = true;
+  initialTooltip.appendMarkdown(
+    'Wake is standing by. Click to enter Ghost-Scrub (`Cmd/Ctrl + Shift + \\`) \u00b7 ' +
+      '[Open Guide](command:wake.openGuide)\n'
+  );
+  item.tooltip = initialTooltip;
   item.show();
 
   return {
@@ -160,10 +168,14 @@ export function createStatusBarSeismograph(): StatusBarSeismograph {
       if (pulse.isThrashing && pulse.thrashReason) {
         tooltip.appendMarkdown(
           '\n[Inspect Rubber-Duck Diff](command:wake.openRubberDuckDiff) \u00b7 ' +
-            '[Checkpoint & Fork](command:wake.checkpointAndFork)\n'
+            '[Checkpoint & Fork](command:wake.checkpointAndFork) \u00b7 ' +
+            '[Open Guide](command:wake.openGuide)\n'
         );
       } else {
-        tooltip.appendMarkdown('\nClick to enter Ghost-Scrub Overlay (`Cmd/Ctrl + Shift + \\`).\n');
+        tooltip.appendMarkdown(
+          '\nClick to enter Ghost-Scrub Overlay (`Cmd/Ctrl + Shift + \\`) \u00b7 ' +
+            '[Open Guide](command:wake.openGuide)\n'
+        );
       }
       item.tooltip = tooltip;
     },
