@@ -53,7 +53,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .node-version
-          cache: npm
 
       - name: Ensure pinned Rust toolchain and target
         shell: bash
@@ -62,10 +61,6 @@ jobs:
         run: |
           rustup show active-toolchain
           rustup target add "$RUST_TARGET"
-
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-        with:
-          prefix-key: release-${{ matrix.vsix_target }}
 
       - name: Install dependencies
         run: npm ci
@@ -76,7 +71,10 @@ jobs:
           NAPI_TARGET: ${{ matrix.napi_target }}
         run: |
           if [ -n "$NAPI_TARGET" ]; then
-            npx --no-install napi build --platform --release --target "$NAPI_TARGET" --manifest-path crates/wake-core/Cargo.toml --output-dir native
+            npx --no-install napi build --platform --release \
+              --target "$NAPI_TARGET" \
+              --manifest-path crates/wake-core/Cargo.toml \
+              --output-dir native
           else
             npm run build:native
           fi
@@ -159,7 +157,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .node-version
-          cache: npm
 
       - name: Install packaging CLI
         run: npm ci
