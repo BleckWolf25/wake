@@ -34,4 +34,5 @@ native/*.d.ts
 !native/*.wasm
 !assets/**
 lefthook.yml
+.lefthook.yml
 commitlint.config.mjs

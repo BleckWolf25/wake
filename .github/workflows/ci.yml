@@ -69,6 +69,12 @@ jobs:
         if: ${{ github.event_name == 'push' }}
         run: npx --no-install commitlint --last --verbose
 
+      - name: Validate PR title
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | npx --no-install commitlint --verbose
+
       - name: Validate PR commits
         if: ${{ github.event_name == 'pull_request' }}
         env:
