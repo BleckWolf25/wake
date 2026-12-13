@@ -15,7 +15,7 @@
 # @updated 12/12/2026
 # ---------- INPUTS
 {
-  description = "Wake — A local-first flight recorder and flow cockpit for VSCode";
+  description = "Wake - A local-first flight recorder and flow cockpit for VSCode";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -80,7 +80,7 @@
             shellHook = ''
               export RUST_BACKTRACE=1
               export RUST_SRC_PATH="${pkgs.rustPlatform.rustLibSrc}"
-              echo "Wake dev shell — $(rustc --version)"
+              echo "Wake dev shell - $(rustc --version)"
             '';
           };
         }

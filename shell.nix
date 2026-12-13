@@ -48,6 +48,6 @@ pkgs.mkShell {
   shellHook = ''
     export RUST_BACKTRACE=1
     export RUST_SRC_PATH="${pkgs.rustPlatform.rustLibSrc}"
-    echo "Wake dev shell — $(rustc --version)"
+    echo "Wake dev shell - $(rustc --version)"
   '';
 }
