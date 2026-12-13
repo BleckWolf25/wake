@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.2] - 12/13/2026
+
+### Changed
+
+- Renamed marketplace display name from `Wake` to `Wake Flight Recorder` because the display name `Wake` is already taken on the VS Code Marketplace.
+
 ## [1.0.1] - 12/13/2026
 
 ### Changed
