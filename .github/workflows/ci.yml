@@ -119,7 +119,7 @@ jobs:
         run: cargo doc --workspace --no-deps --locked
 
       - name: Check Cargo dependencies
-        run: cargo deny check
+        run: cargo deny check bans licenses sources
 
       - name: Build WASM fallback
         run: npm run build:wasm

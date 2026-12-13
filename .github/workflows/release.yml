@@ -124,7 +124,7 @@ jobs:
         shell: bash
         run: |
           cd release-assets
-          sha256sum *.vsix > checksums.txt
+          sha256sum ./*.vsix > checksums.txt
           cat checksums.txt
 
       - name: Attest build provenance
