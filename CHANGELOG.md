@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.1] - 12/13/2026
+
+### Changed
+
+- Renamed extension ID from `wake` to `wake-flight-recorder` because the identifier `wake` is already taken on the VS Code Marketplace (`sifive.wake`). Display name remains `Wake`.
+
 ## [1.0.0] - 12/12/2026
 
 ### Added
