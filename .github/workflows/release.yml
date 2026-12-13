@@ -182,6 +182,11 @@ jobs:
             echo "VSCE_PAT secret is required when ENABLE_MARKETPLACE_PUBLISH is true." >&2
             exit 1
           fi
+          # Publish all target VSIXs in a single call so they upload as
+          # targets of one version; per-file calls would be skipped by
+          # --skip-duplicate after the first upload.
+          PACKAGE_PATHS=""
           for vsix in release-assets/*.vsix; do
-            npx --no-install vsce publish --packagePath "$vsix" --skip-duplicate
+            PACKAGE_PATHS="$PACKAGE_PATHS --packagePath \"$vsix\""
           done
+          eval "npx --no-install vsce publish $PACKAGE_PATHS --skip-duplicate"

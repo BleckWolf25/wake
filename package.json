@@ -2,7 +2,7 @@
   "name": "wake-flight-recorder",
   "displayName": "Wake Flight Recorder",
   "description": "A local-first flight recorder and flow cockpit for VSCode.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "ExtBleckWolf25",
   "author": "BleckWolf25",
   "license": "MIT",
